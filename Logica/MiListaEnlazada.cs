@@ -184,5 +184,106 @@ namespace EDD_ListaEnlazada_PinedaFernandezDelCastilloFrancisco.Logica
             }
             return salida.ToString();
         }
+        public bool EsPar(int numero)
+        {
+            return numero % 2 == 0;
+        }
+        public bool EsPrimo(int numero)
+        {
+            if (numero < 2)
+            {
+                return false;
+            }
+            for (int i = 2; i * i <= numero; i++)
+            {
+                if (numero % i == 0)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+        public MiListaEnlazada ObtenerPares()
+        {
+            MiListaEnlazada pares = new MiListaEnlazada();
+            Nodo actual = _inicio;
+            while (actual != null)
+            {
+                if (EsPar(actual.Dato))
+                {
+                    pares.Agregar(actual.Dato);
+                }
+                actual = actual.Siguiente;
+            }
+            return pares;
+        }
+        public MiListaEnlazada ObtenerPrimos()
+        {
+            MiListaEnlazada primos = new MiListaEnlazada();
+            Nodo actual = _inicio;
+            while (actual != null)
+            {
+                if (EsPrimo(actual.Dato))
+                {
+                    primos.Agregar(actual.Dato);
+                }
+                actual = actual.Siguiente;
+            }
+            return primos;
+        }
+        public int BusquedaSecuencial(int valor)
+        {
+            Nodo actual = _inicio;
+            int posicion = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    return posicion;
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1; // Valor no encontrado
+        }
+
+        public int BusquedaSecuencialMejorada(int valor, out int comparaciones)
+        {
+            Nodo actual = _inicio;
+            int posicion = 0;
+            comparaciones = 0;
+            while (actual != null)
+            {
+                comparaciones++;
+                if (actual.Dato == valor)
+                {
+                    return posicion;
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1; // Valor no encontrado
+        }
+
+        public MiListaEnlazada BuscarTodos(int valor)
+        {
+            MiListaEnlazada posiciones = new MiListaEnlazada();
+            Nodo actual = _inicio;
+            int pocision = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    posiciones.Agregar(pocision);
+                }
+                actual = actual.Siguiente;
+                pocision++;
+            }
+            return posiciones;
+        }
+        
+
     }
 }

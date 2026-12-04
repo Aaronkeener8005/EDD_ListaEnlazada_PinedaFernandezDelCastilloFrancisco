@@ -1,5 +1,6 @@
 ﻿using EDD_ListaEnlazada_PinedaFernandezDelCastilloFrancisco;
-
+using EDD_ListaEnlazada_PinedaFernandezDelCastilloFrancisco.Logica;
+using System.Diagnostics;
 internal class Program
 {
     static EDD_ListaEnlazada_PinedaFernandezDelCastilloFrancisco.Logica.MiListaEnlazada lista = new EDD_ListaEnlazada_PinedaFernandezDelCastilloFrancisco.Logica.MiListaEnlazada();
@@ -77,6 +78,74 @@ internal class Program
                             Console.WriteLine("Lista llenada");
                             break;
                         }
+                    case 7:
+                        {
+                            MiListaEnlazada pares = lista.ObtenerPares();
+                            Console.WriteLine("Pares: " + pares);
+                            break;
+                        }
+                    case 8:
+                        {
+                            MiListaEnlazada primos = lista.ObtenerPrimos();
+                            Console.WriteLine("Primos: " + primos);
+                            break;
+                        }
+                    case 9:
+                        {
+                            int valor = LeerEntero("valor a buscar: ");
+                            Stopwatch reloj = Stopwatch.StartNew();
+                            int posicion = lista.BusquedaSecuencial(valor);
+                            reloj.Stop();
+                            if (posicion == -1)
+                            {
+                                Console.WriteLine("No se encontro el valor");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Valor encontrado en la posicion: " + posicion);
+                            }
+                            MostrarTiempo(reloj);
+                            break;
+                        }
+                    case 10:
+                        {
+                            int valor = LeerEntero("valor a buscar");
+                            int comparaciones;
+                            Stopwatch reloj = Stopwatch.StartNew();
+                            int pocisiones = lista.BusquedaSecuencialMejorada(valor, out comparaciones);
+                            reloj.Stop();
+                            if (pocisiones == -1)
+                            {
+                                Console.WriteLine("No se encontro el valor");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Valor encontrado en la posicion: " + pocisiones);
+                            }
+                            Console.WriteLine("Comparaciones realizadas: " + comparaciones);
+                            MostrarTiempo(reloj);
+                            break;
+
+                        }
+                    case 11:
+                        {
+                            int valor = LeerEntero("valor a buscar");
+                            Stopwatch reloj = Stopwatch.StartNew();
+                            MiListaEnlazada posiciones = lista.BuscarTodos(valor);
+                            reloj.Stop();
+                            if (posiciones.EstaVacia)
+                            {
+                                Console.WriteLine("No se encontro el valor");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Valor encontrado en las posiciones: " + posiciones);
+                                Console.WriteLine("posiciones");
+                                Console.WriteLine(posiciones);
+                            }
+                            MostrarTiempo(reloj);
+                            break;
+                        }
                     case 15:
                         {
                             Console.WriteLine("Adios, y fin :3");
@@ -131,4 +200,18 @@ internal class Program
         }
         return numero;
     }
+    static void MostrarTiempo(Stopwatch reloj)
+    {
+        double nanosTotales = reloj.ElapsedTicks * (1000000000.0 / Stopwatch.Frequency);
+        long total = (long)nanosTotales;
+        long minutos = total / 60000000000;
+        long segundos = (total / 60000000000) % 60;
+        long milisegundos = (total / 1000000) % 1000;
+        long nanosegundos = total % 1000000;
+
+     
+        Console.WriteLine($"Tiempo transcurrido: {minutos} minutos, {segundos} segundos, {milisegundos} milisegundos, {nanosegundos} nanosegundos");
+        Console.WriteLine("total de nano" + total);
+    }
+
 }
